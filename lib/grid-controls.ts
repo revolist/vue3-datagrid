@@ -30,10 +30,11 @@ export const GridControlsProvider = defineComponent({
     provide(scopeKey, grid);
     let dispose: (() => void) | undefined;
     onMounted(() => {
-      if (host.value)
+      if (host.value) {
         dispose = observeScopedGrid(host.value, (next) => {
           grid.value = next;
         });
+      }
     });
     onBeforeUnmount(() => dispose?.());
     return () =>
@@ -65,8 +66,9 @@ export const GridControl = defineComponent({
       dispose?.();
       dispose = undefined;
       const grid = props.grid === undefined ? scope.value : props.grid;
-      if (host.value && grid)
+      if (host.value && grid) {
         dispose = mountGridControl(host.value, grid, props.mount);
+      }
     };
     onMounted(update);
     watch(
