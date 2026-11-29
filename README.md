@@ -564,3 +564,23 @@ MIT
 See [component templates](./component-templates.md) for `useTemplates`,
 typed content integration with cells, master details,
 Kanban cards, and Gantt bars. Existing `VGridVueTemplate` remains supported.
+
+### Custom grid controls
+
+`GridControlsProvider` supplies its ready grid to descendant components. `useGridControls()` returns a readonly reactive reference containing the current grid, or `null` while it is unavailable. Watch the reference to subscribe to events, and clean up listeners when it changes.
+
+```vue
+<script setup lang="ts">
+import { GridControlsProvider, VGrid, useGridControls } from '@revolist/vue3-datagrid';
+// Call useGridControls() in a descendant component's setup function.
+</script>
+
+<template>
+  <GridControlsProvider>
+    <MyControl />
+    <VGrid :columns="columns" :source="rows" />
+  </GridControlsProvider>
+</template>
+```
+
+Use `GridControl` with a `GridControlMount` callback when mounting an imperative control. Each provider owns one grid, and nested providers are independent.
