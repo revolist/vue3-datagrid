@@ -17,7 +17,6 @@
   </a>
 </p>
 
-
 <h3 align="center">Powerful Vue 3 Data Grid component built on top of <a href="https://github.com/revolist/revogrid" target="_blank">RevoGrid</a>.</h3>
 <p align="center">
 Render 1M+ rows, millions of cells, and thousands of columns efficiently with no hard row limit in the grid.
@@ -40,7 +39,6 @@ Used by some of the largest companies in Europe and the United States.
 <i>RevoGrid material theme.</i>
 <br>
 
-
 ## Key Features
 
 - **High Performance**: Render 1M+ rows and millions of cells with no hard row limit in the grid. Virtualization keeps the DOM focused on the visible viewport.
@@ -52,7 +50,6 @@ Used by some of the largest companies in Europe and the United States.
 - **[Keyboard Support](https://rv-grid.com/guide/defs#Keyboard)**:
   - Excel-like focus for efficient navigation and editing.
   - Seamless copy/paste from Excel, Google Sheets, or any other sheet format.
-
 
 - **Lightweight**: Minimal initial bundle size. Can be imported with polyfills or as a module for modern browsers.
 
@@ -87,17 +84,19 @@ Used by some of the largest companies in Europe and the United States.
       whitespaceOnlyString: true,
       emptyArray: true,
       isBlank(value, context, fallbackResult) {
-        return value === 'N/A' || fallbackResult;
+        return value === "N/A" || fallbackResult;
       },
     },
   };
 
-  const columns = [{
-    prop: 'tags',
-    filter: 'array',
-    // Partial column policy; other fields inherit the grid policy.
-    blankSemantics: { emptyArray: false },
-  }];
+  const columns = [
+    {
+      prop: "tags",
+      filter: "array",
+      // Partial column policy; other fields inherit the grid policy.
+      blankSemantics: { emptyArray: false },
+    },
+  ];
   ```
 
   An inherited property counts as missing. A `cellParser` supplies the value for
@@ -159,7 +158,6 @@ Used by some of the largest companies in Europe and the United States.
 - **[AI Agents and MCP](https://rv-grid.com/guide/mcp)**: Connect Codex, Cursor, Claude Code, and VS Code to version-aware RevoGrid docs, examples, migrations, feature availability, and typed API context.
 
 - **Rich API & Additional Improvements**: Explore hundreds of other small customizations and improvements in [RevoGrid](https://rv-grid.com/).
-
 
 ## RevoGrid Pro Features
 
@@ -280,14 +278,10 @@ RevoGrid Pro extends the core grid with production plugins for advanced data ent
   - **Support via GitHub**: Get engineering support through GitHub-based workflows.
   - **Support via Email**: Get direct support for Pro and enterprise implementation questions.
 
-
-
 > ⚠️ **Note**: Repository Notice: This repo is read-only. Create new issues at the [revogrid repo](https://github.com/revolist/revogrid)
 
-
-  - [Cell template](https://rv-grid.com/guide/vue3/renderer) (create your own cell views).
-  - [Cell editor](https://rv-grid.com/guide/vue3/editor) (use predefined or apply your own custom editors and cell types).
-
+- [Cell template](https://rv-grid.com/guide/vue3/renderer) (create your own cell views).
+- [Cell editor](https://rv-grid.com/guide/vue3/editor) (use predefined or apply your own custom editors and cell types).
 
 - **Rich API & Additional Improvements**: Explore hundreds of other small customizations and improvements in [RevoGrid](https://rv-grid.com/).
 
@@ -295,7 +289,6 @@ RevoGrid Pro extends the core grid with production plugins for advanced data ent
 
 > [!TIP]
 > For Vue 2, use [this repo](https://github.com/revolist/vue-datagrid)
-
 
 With NPM:
 
@@ -309,36 +302,39 @@ With Yarn:
 yarn add @revolist/vue3-datagrid;
 ```
 
-
 ```vue
 // App.vue
 <template>
-    <Grid
-      :editors="gridEditors"
-      :source="source"
-      :columns="columns"
-      @cell-custom-action="testCustomCellAction"
-      @cell-click="testAction"
-    />
+  <Grid
+    :editors="gridEditors"
+    :source="source"
+    :columns="columns"
+    @cell-custom-action="testCustomCellAction"
+    @cell-click="testAction"
+  />
 </template>
 
 <script lang="ts" setup>
 /**
  * This is an example of a Vue3 component using Revogrid
  */
-import { provide, readonly, ref } from 'vue';
+import { provide, readonly, ref } from "vue";
 /**
  * Import Revogrid, Renderer and Editor for Vue
  */
-import Grid, { VGridVueEditor, VGridVueTemplate, Editors } from '@revolist/vue3-datagrid';
+import Grid, {
+  VGridVueEditor,
+  VGridVueTemplate,
+  Editors,
+} from "@revolist/vue3-datagrid";
 
-import Editor from './Editor.vue';
-import Cell from './Cell.vue';
+import Editor from "./Editor.vue";
+import Cell from "./Cell.vue";
 
-const count = ref(0)
-provide('read-only-count', readonly(count));
+const count = ref(0);
+provide("read-only-count", readonly(count));
 
-const MY_EDITOR = 'custom-editor';
+const MY_EDITOR = "custom-editor";
 
 // Vue column editor register
 const gridEditors: Editors = { [MY_EDITOR]: VGridVueEditor(Editor) };
@@ -346,40 +342,39 @@ const gridEditors: Editors = { [MY_EDITOR]: VGridVueEditor(Editor) };
 // Define columns
 const columns = [
   {
-    prop: 'name',
-    name: 'First',
+    prop: "name",
+    name: "First",
     // editor type
     editor: MY_EDITOR,
     // vue cell component register
     cellTemplate: VGridVueTemplate(Cell),
   },
   {
-    prop: 'details',
-    name: 'Second',
+    prop: "details",
+    name: "Second",
   },
 ];
 // Define source
 const source = [
   {
-    name: '1',
-    details: 'Item 1',
+    name: "1",
+    details: "Item 1",
   },
   {
-    name: '2',
-    details: 'Item 2',
+    name: "2",
+    details: "Item 2",
   },
 ];
 
 // For testing events
 function testCustomCellAction(e: CustomEvent) {
-  console.log('Custom cell action', e);
+  console.log("Custom cell action", e);
 }
 function testAction(e: CustomEvent) {
-  console.log('Editor action', e);
+  console.log("Editor action", e);
 }
 </script>
 ```
-
 
 ```vue
 // Cell.vue
@@ -388,18 +383,18 @@ function testAction(e: CustomEvent) {
 </template>
 
 <script lang="ts" setup>
-import { ref, inject } from 'vue';
-import type { ColumnDataSchemaModel } from '@revolist/vue3-datagrid';
+import { ref, inject } from "vue";
+import type { ColumnDataSchemaModel } from "@revolist/vue3-datagrid";
 
 const props = defineProps<ColumnDataSchemaModel>();
 const cell = ref<HTMLElement>();
 
-const message = inject('sample');
+const message = inject("sample");
 function customCellClickEvent() {
-  console.log('Custom cell click > Injected message:', message);
-  const event = new CustomEvent('cell-custom-action', {
-      bubbles: true,
-      detail: { row: props.model },
+  console.log("Custom cell click > Injected message:", message);
+  const event = new CustomEvent("cell-custom-action", {
+    bubbles: true,
+    detail: { row: props.model },
   });
   cell.value?.dispatchEvent(event);
 }
@@ -412,29 +407,27 @@ function customCellClickEvent() {
   <button @click="onBtn">Finish edit</button>
 </template>
 <script lang="ts">
-import { defineComponent } from 'vue';
+import { defineComponent } from "vue";
 export default defineComponent({
-  props: ['rowIndex', 'model', 'save', 'close'],
+  props: ["rowIndex", "model", "save", "close"],
   methods: {
     onBtn(e: MouseEvent) {
       // create and dispatch event
-      const event = new CustomEvent('cell', {
+      const event = new CustomEvent("cell", {
         bubbles: true,
         detail: { row: this.model },
       });
       this.$el.dispatchEvent(event);
 
       e.stopPropagation();
-      if (typeof this.close === 'function') {
+      if (typeof this.close === "function") {
         (this.close as () => void)();
       }
     },
   },
 });
 </script>
-
 ```
-
 
 [Example and guide](https://rv-grid.com/guide/vue3/)
 
@@ -445,48 +438,38 @@ export default defineComponent({
 - [![Python](./assets/python.svg) Dash / Python](https://rv-grid.com/guide/dash/)
 - [![JavaScript](./assets/js.svg) JavaScript](https://rv-grid.com/guide/)
 
-
 ## Versions
 
 - **2.0+**: Introduced the plugin system, grouping, sorting, and filtering.
 - **3.0+**: Breaking changes introduced:
-    -   Removed the redundant viewport component.
-    -   Renamed classes to support Bootstrap and other libraries:
-        -   `row` -> `rgRow`
-        -   `col` -> `rgCol`
-        -   `data-cell` -> `rgCell`
-        -   `data-header-cell` -> `rgHeaderCell`
-    -   Migrated all method names to lowercase to align with modern event naming conventions. For example, `afterEdit` is now `afteredit`. Check the API for details.
-    -   Added support for pure ESM modules to enable the use of the grid in all modern frontend tooling like Vite, Parcel, etc. You can now import custom elements without lazy loading. Note that you are responsible for polyfills.
+  - Removed the redundant viewport component.
+  - Renamed classes to support Bootstrap and other libraries:
+    - `row` -> `rgRow`
+    - `col` -> `rgCol`
+    - `data-cell` -> `rgCell`
+    - `data-header-cell` -> `rgHeaderCell`
+  - Migrated all method names to lowercase to align with modern event naming conventions. For example, `afterEdit` is now `afteredit`. Check the API for details.
+  - Added support for pure ESM modules to enable the use of the grid in all modern frontend tooling like Vite, Parcel, etc. You can now import custom elements without lazy loading. Note that you are responsible for polyfills.
 
+- **4.0+**: Breaking changes introduced. See the [migration guide](https://rv-grid.com/guide/migration).
 
-- **4.0+**: Breaking changes introduced. See the [migration guide](https://rv-grid.com/guide/migration). 
+- Redesigned type support: - Removed deprecated namespaces: - **Before**: `RevoGrid.ColumnRegular` - **Now**: `ColumnRegular`; - Improved type import: - **Before**: `import { RevoGrid } from '@revolist/revogrid/dist/types/interfaces'` - **Now**: `import { ColumnRegular } from '@revolist/revogrid'`. - Changed viewport type names everywhere. For example, before: `rowDefinitions: [{ type: "row", index: 0, size: 145 }]`, after: `rowDefinitions: [{ type: "rgRow", index: 0, size: 145 }]`.
+  - Updated [event](https://rv-grid.com/guide/api/revoGrid.html#Events) naming convention. Review your [event](https://rv-grid.com/guide/api/revoGrid.html#Events) usage. [Event names](https://rv-grid.com/guide/api/revoGrid.html#Events) are all lowercase now and are aligned with modern event naming conventions. For example, `afterEdit` -> `afteredit`.
+  - Multiple event breaking changes introduced: beforerowrender now returns `BeforeRowRenderEvent`. Check all events for details.
 
--   Redesigned type support:
-        - Removed deprecated namespaces:
-            - **Before**: `RevoGrid.ColumnRegular`
-            - **Now**: `ColumnRegular`;
-        - Improved type import:
-            - **Before**: `import { RevoGrid } from '@revolist/revogrid/dist/types/interfaces'`
-            - **Now**: `import { ColumnRegular } from '@revolist/revogrid'`.
-        - Changed viewport type names everywhere. For example, before: `rowDefinitions: [{ type: "row", index: 0, size: 145 }]`, after: `rowDefinitions: [{ type: "rgRow", index: 0, size: 145 }]`.
-    -   Updated [event](https://rv-grid.com/guide/api/revoGrid.html#Events) naming convention. Review your [event](https://rv-grid.com/guide/api/revoGrid.html#Events) usage. [Event names](https://rv-grid.com/guide/api/revoGrid.html#Events) are all lowercase now and are aligned with modern event naming conventions. For example, `afterEdit` -> `afteredit`.
-    - Multiple event breaking changes introduced: beforerowrender now returns `BeforeRowRenderEvent`. Check all events for details.
+- **Major improvements**:
+  - Rethought the entire framework approach. Introduced Pro version with advance support and pro features.
+  - Introduced slot support.
+  - Updated scrolling system for better mobile support.
+  - Advance template support. Introduced `additionalData` for templates and editors. `Prop` gives access to parent/root app context.
+  - Redesigned the documentation.
+  - Fixed major issues and significantly improved overall performance, making the grid multiple time faster.
+  - Enhanced plugin support - now with full access to grid providers.
+  - Updated documentation.
+  - Provided full framework support and native render for Angular, React, Svelte and Vue.
 
--   **Major improvements**:
-    -   Rethought the entire framework approach. Introduced Pro version with advance support and pro features.
-    -   Introduced slot support.
-    -   Updated scrolling system for better mobile support.
-    -   Advance template support. Introduced `additionalData` for templates and editors. `Prop` gives access to parent/root app context.
-    -   Redesigned the documentation.
-    -   Fixed major issues and significantly improved overall performance, making the grid multiple time faster.
-    -   Enhanced plugin support - now with full access to grid providers.
-    -   Updated documentation.
-    -   Provided full framework support and native render for  Angular, React, Svelte and Vue.
- 
--   **What next?**
-    -   Check our [Roadmap](https://github.com/users/revolist/projects/3)
-
+- **What next?**
+  - Check our [Roadmap](https://github.com/users/revolist/projects/3)
 
 ## Our Sponsors
 
@@ -494,13 +477,11 @@ We would like to extend our heartfelt gratitude to our sponsors for their genero
 
 [![Altruistiq](https://cdn.prod.website-files.com/62cd69e08130a1a33f5ef900/6310b4d500e971695db5e9c3_615b5db69ce8931a276e5ed2_Social_Icons_AQ_3_32x32.png)](https://altruistiq.com)
 
-
 ### Become a Sponsor
 
 If you or your company would like to support the ongoing development of RevoGrid, please consider [![Sponsor Us](https://img.shields.io/badge/Sponsor%20Us-%F0%9F%92%96-brightgreen)](https://opencollective.com/revogrid) or use a [Pro version](https://rv-grid.com/pro/). Your support will help us continue to improve the project and provide the best possible tool for the community.
 
 Thank you for supporting RevoGrid! 🙏
-
 
 ## Testing
 
@@ -509,9 +490,9 @@ Thank you for supporting RevoGrid! 🙏
 
 RevoGrid is thoroughly tested to ensure reliability and stability.
 
-| Suite | Command | Scope |
-|---|---|---|
-| Unit | `npm run test` | Services, utilities, pure logic |
+| Suite            | Command            | Scope                                |
+| ---------------- | ------------------ | ------------------------------------ |
+| Unit             | `npm run test`     | Services, utilities, pure logic      |
 | E2E (Playwright) | `npm run test:e2e` | Real browser rendering & interaction |
 
 ### E2E Tests
@@ -540,7 +521,6 @@ Then run a non-watch Stencil build to catch compile errors without invoking the 
 
 If Playwright fails before any tests run with a Stencil dev-server startup error such as `ERR_SOCKET_BAD_PORT` and port `65536`, treat it as an environment/startup issue rather than an e2e assertion failure. Check `node -v` and whether another local server is already using `localhost:3333`, then retry only after changing that environment state.
 
-
 ## Contributing
 
 By getting involved, you'll have the opportunity to enhance your skills, gain valuable experience, and make a significant impact on an innovative project. Your contribution, no matter how big or small, is valuable.
@@ -549,15 +529,13 @@ By getting involved, you'll have the opportunity to enhance your skills, gain va
 
 - **Expand Your Knowledge**: Working on complex libraries allows you to dive deep into modern web technologies, improve your coding skills, and learn best practices in performance optimization, data handling, and component-based architecture.
 - **Experience**: Contributing to an open-source project like provides you with practical experience that can be a great addition to your portfolio. It demonstrates your ability to work collaboratively, solve complex problems, and contribute to a project's success.
-- **Professional Growth**: By contributing, you become part of a network of talented developers. This can lead to mentorship opportunities, collaborations, and professional connections that can benefit your career. 
-
+- **Professional Growth**: By contributing, you become part of a network of talented developers. This can lead to mentorship opportunities, collaborations, and professional connections that can benefit your career.
 
 ## License
 
 MIT
 
 ---
-
 
 ### Component templates across products
 
@@ -571,7 +549,11 @@ Kanban cards, and Gantt bars. Existing `VGridVueTemplate` remains supported.
 
 ```vue
 <script setup lang="ts">
-import { GridControlsProvider, VGrid, useGridControls } from '@revolist/vue3-datagrid';
+import {
+  GridControlsProvider,
+  VGrid,
+  useGridControls,
+} from "@revolist/vue3-datagrid";
 // Call useGridControls() in a descendant component's setup function.
 </script>
 
