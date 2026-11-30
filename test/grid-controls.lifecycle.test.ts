@@ -30,8 +30,9 @@ test("scope lifecycle, nested ownership and stable effective inputs", async () =
   const host = document.createElement("div");
   document.body.append(host);
   const key = shallowRef<number | null>(1);
-  const override =
-    shallowRef<HTMLRevoGridElement | null | undefined>(undefined);
+  const override = shallowRef<HTMLRevoGridElement | null | undefined>(
+    undefined,
+  );
   const mounts: HTMLRevoGridElement[] = [];
   const releases: HTMLRevoGridElement[] = [];
   const mount: GridControlMount = (target, grid, signal) => {
@@ -71,8 +72,10 @@ test("scope lifecycle, nested ownership and stable effective inputs", async () =
   });
   try {
     app.mount(host);
-    const first = host.querySelector("#outer") as TestGrid & HTMLRevoGridElement;
-    const inner = host.querySelector("#inner") as TestGrid & HTMLRevoGridElement;
+    const first = host.querySelector("#outer") as TestGrid &
+      HTMLRevoGridElement;
+    const inner = host.querySelector("#inner") as TestGrid &
+      HTMLRevoGridElement;
     assert.equal(observed.get("outer"), null);
     assert.equal(mounts.length, 0);
     inner.initialize();
@@ -90,7 +93,8 @@ test("scope lifecycle, nested ownership and stable effective inputs", async () =
     await until(() => assert.deepEqual(mounts, [first, first]));
     key.value = 2;
     await nextTick();
-    const second = host.querySelector("#outer") as TestGrid & HTMLRevoGridElement;
+    const second = host.querySelector("#outer") as TestGrid &
+      HTMLRevoGridElement;
     assert.notEqual(second, first);
     await until(() => assert.equal(observed.get("outer"), null));
     second.initialize();
