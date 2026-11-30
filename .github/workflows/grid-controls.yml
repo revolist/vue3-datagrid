@@ -1,0 +1,44 @@
+name: Grid control scopes
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  scopes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.1
+          cache: npm
+      - run: npm ci
+      # The Core API is not published yet. Test against the exact reviewed
+      # revision; remove the checkout and overlay after updating the lockfile.
+      - uses: actions/checkout@v4
+        with:
+          repository: revolist/revogrid
+          ref: a3120df5cc4fe4021bfdd7d8dcc90699e6cc65ad
+          path: scope-core
+          persist-credentials: false
+      - name: Build the reviewed Core package
+        working-directory: scope-core
+        run: |
+          npm ci
+          npm run build
+          npm pack --pack-destination "$RUNNER_TEMP"
+      - name: Install local test dependencies
+        run: |
+          rm -rf node_modules/@revolist/revogrid
+          mkdir -p node_modules/@revolist/revogrid
+          tar -xzf "$RUNNER_TEMP"/revolist-revogrid-*.tgz --strip-components=1 -C node_modules/@revolist/revogrid
+          rm -rf scope-core
+      - run: npm run build
+      - run: npm test
+      - run: node --test test/grid-controls.*.test.mjs
