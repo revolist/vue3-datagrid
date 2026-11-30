@@ -61,22 +61,22 @@ export const GridControl = defineComponent({
   setup(props) {
     const scope = useGridControls();
     const host = shallowRef<HTMLElement | null>(null);
-    let dispose: (() => void) | undefined;
-    const update = () => {
-      dispose?.();
-      dispose = undefined;
-      const grid = props.grid === undefined ? scope.value : props.grid;
-      if (host.value && grid) {
-        dispose = mountGridControl(host.value, grid, props.mount);
-      }
-    };
-    onMounted(update);
-    watch(
-      () => [props.grid === undefined ? scope.value : props.grid, props.mount],
-      update,
-      { flush: "post" },
-    );
-    onBeforeUnmount(() => dispose?.());
+    let stop: (() => void) | undefined;
+    onMounted(() => {
+      stop = watch(
+        [
+          () => (props.grid === undefined ? scope.value : props.grid),
+          () => props.mount,
+        ],
+        ([grid, mount], _previous, onCleanup) => {
+          if (host.value && grid) {
+            onCleanup(mountGridControl(host.value, grid, mount));
+          }
+        },
+        { immediate: true, flush: "post" },
+      );
+    });
+    onBeforeUnmount(() => stop?.());
     return () => h("div", { ref: host });
   },
 });
