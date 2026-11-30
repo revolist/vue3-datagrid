@@ -28,3 +28,9 @@ export const VGrid = defineAsyncComponent(async () => {
 export default VGrid;
 
 export { useTemplates, type VueTemplateOwner } from './component-template';
+
+export {
+  GridControlsProvider,
+  GridControl,
+  useGridControls,
+} from './grid-controls';
