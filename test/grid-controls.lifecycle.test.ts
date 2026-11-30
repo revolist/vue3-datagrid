@@ -20,6 +20,13 @@ class TestGrid extends HTMLElement {
 }
 customElements.define("revo-grid", TestGrid);
 
+const sameGrids = (
+  actual: HTMLRevoGridElement[],
+  expected: HTMLRevoGridElement[],
+) =>
+  actual.length === expected.length &&
+  actual.every((grid, index) => grid === expected[index]);
+
 const until = (assertion: () => void) =>
   vi.waitFor(async () => {
     await nextTick();
@@ -76,33 +83,33 @@ test("scope lifecycle, nested ownership and stable effective inputs", async () =
       HTMLRevoGridElement;
     const inner = host.querySelector("#inner") as TestGrid &
       HTMLRevoGridElement;
-    assert.equal(observed.get("outer"), null);
+    assert.ok(observed.get("outer") === null);
     assert.equal(mounts.length, 0);
     inner.initialize();
-    await until(() => assert.equal(observed.get("inner"), inner));
-    assert.equal(observed.get("outer"), null);
+    await until(() => assert.ok(observed.get("inner") === inner));
+    assert.ok(observed.get("outer") === null);
     first.initialize();
-    await until(() => assert.deepEqual(mounts, [first]));
-    assert.equal(observed.get("outer"), first);
+    await until(() => assert.ok(sameGrids(mounts, [first])));
+    assert.ok(observed.get("outer") === first);
     override.value = first;
     await nextTick();
-    assert.deepEqual(mounts, [first]);
+    assert.ok(sameGrids(mounts, [first]));
     override.value = null;
-    await until(() => assert.deepEqual(releases, [first]));
+    await until(() => assert.ok(sameGrids(releases, [first])));
     override.value = undefined;
-    await until(() => assert.deepEqual(mounts, [first, first]));
+    await until(() => assert.ok(sameGrids(mounts, [first, first])));
     key.value = 2;
     await nextTick();
     const second = host.querySelector("#outer") as TestGrid &
       HTMLRevoGridElement;
-    assert.notEqual(second, first);
-    await until(() => assert.equal(observed.get("outer"), null));
+    assert.ok(second !== first);
+    await until(() => assert.ok(observed.get("outer") === null));
     second.initialize();
-    await until(() => assert.equal(mounts.at(-1), second));
+    await until(() => assert.ok(mounts.at(-1) === second));
     key.value = null;
-    await until(() => assert.equal(observed.get("outer"), null));
-    assert.deepEqual(releases, [first, first, second]);
-    assert.equal(observed.get("inner"), inner);
+    await until(() => assert.ok(observed.get("outer") === null));
+    assert.ok(sameGrids(releases, [first, first, second]));
+    assert.ok(observed.get("inner") === inner);
   } finally {
     app.unmount();
     host.remove();
