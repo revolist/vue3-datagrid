@@ -21,3 +21,10 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm run check:format
+      - name: Show scope source formatting differences
+        if: failure()
+        run: |
+          for file in test/scope-dom.mjs test/grid-controls.*.test.mjs lib/grid-controls.ts; do
+            npx --no-install prettier "$file" > /tmp/rv-format-result
+            diff -u "$file" /tmp/rv-format-result || true
+          done

@@ -21,11 +21,12 @@ export function installDom() {
       configurable: true,
       writable: true,
       value:
-        name === "getComputedStyle"
-          ? window[name].bind(window)
-          : window[name],
+        name === "getComputedStyle" ? window[name].bind(window) : window[name],
     });
   }
+  // happy-dom uses a separate window object, unlike a real browser.
+  // It already implements custom elements and needs no ES5 polyfill.
+  Object.defineProperty(window, "Reflect", { value: undefined });
   globalThis.window = window;
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
   window.customElements.define(
