@@ -1,23 +1,40 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
-import { installDom, until } from "./scope-dom.mjs";
+import { test, vi } from "vitest";
+import type { GridControlMount } from "@revolist/revogrid";
+import { createApp, defineComponent, h, nextTick, shallowRef } from "vue";
+import {
+  GridControlsProvider,
+  GridControl,
+  useGridControls,
+} from "../lib/grid-controls";
 
-const window = installDom();
-const { createApp, defineComponent, h, nextTick, shallowRef } = await import(
-  "vue"
-);
-const { GridControlsProvider, GridControl, useGridControls } = await import(
-  "../dist/vue3-datagrid.js"
-);
+class TestGrid extends HTMLElement {
+  initialized = false;
+  async isGridReady() {
+    return this.initialized;
+  }
+  initialize() {
+    this.initialized = true;
+    this.dispatchEvent(new CustomEvent("aftergridinit", { bubbles: true }));
+  }
+}
+customElements.define("revo-grid", TestGrid);
+
+const until = (assertion: () => void) =>
+  vi.waitFor(async () => {
+    await nextTick();
+    assertion();
+  });
 
 test("scope lifecycle, nested ownership and stable effective inputs", async () => {
   const host = document.createElement("div");
   document.body.append(host);
-  const key = shallowRef(1);
-  const override = shallowRef(undefined);
-  const mounts = [];
-  const releases = [];
-  const mount = (target, grid, signal) => {
+  const key = shallowRef<number | null>(1);
+  const override =
+    shallowRef<HTMLRevoGridElement | null | undefined>(undefined);
+  const mounts: HTMLRevoGridElement[] = [];
+  const releases: HTMLRevoGridElement[] = [];
+  const mount: GridControlMount = (target, grid, signal) => {
     mounts.push(grid);
     target.append(document.createElement("revo-grid"));
     return () => {
@@ -54,37 +71,36 @@ test("scope lifecycle, nested ownership and stable effective inputs", async () =
   });
   try {
     app.mount(host);
-    const first = host.querySelector("#outer");
-    const inner = host.querySelector("#inner");
+    const first = host.querySelector("#outer") as TestGrid & HTMLRevoGridElement;
+    const inner = host.querySelector("#inner") as TestGrid & HTMLRevoGridElement;
     assert.equal(observed.get("outer"), null);
     assert.equal(mounts.length, 0);
     inner.initialize();
-    await until(() => assert.equal(observed.get("inner"), inner), nextTick);
+    await until(() => assert.equal(observed.get("inner"), inner));
     assert.equal(observed.get("outer"), null);
     first.initialize();
-    await until(() => assert.deepEqual(mounts, [first]), nextTick);
+    await until(() => assert.deepEqual(mounts, [first]));
     assert.equal(observed.get("outer"), first);
     override.value = first;
     await nextTick();
     assert.deepEqual(mounts, [first]);
     override.value = null;
-    await until(() => assert.deepEqual(releases, [first]), nextTick);
+    await until(() => assert.deepEqual(releases, [first]));
     override.value = undefined;
-    await until(() => assert.deepEqual(mounts, [first, first]), nextTick);
+    await until(() => assert.deepEqual(mounts, [first, first]));
     key.value = 2;
     await nextTick();
-    const second = host.querySelector("#outer");
+    const second = host.querySelector("#outer") as TestGrid & HTMLRevoGridElement;
     assert.notEqual(second, first);
-    await until(() => assert.equal(observed.get("outer"), null), nextTick);
+    await until(() => assert.equal(observed.get("outer"), null));
     second.initialize();
-    await until(() => assert.equal(mounts.at(-1), second), nextTick);
+    await until(() => assert.equal(mounts.at(-1), second));
     key.value = null;
-    await until(() => assert.equal(observed.get("outer"), null), nextTick);
+    await until(() => assert.equal(observed.get("outer"), null));
     assert.deepEqual(releases, [first, first, second]);
     assert.equal(observed.get("inner"), inner);
   } finally {
     app.unmount();
     host.remove();
-    await window.happyDOM.close();
   }
 });
