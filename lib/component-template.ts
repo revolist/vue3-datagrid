@@ -5,8 +5,14 @@ import Template from './renderer';
 export function useTemplates() {
   const current = getCurrentInstance();
   return {
-    template<C>(component: Component, options?: Parameters<typeof Template<C>>[2]) {
-      const adapted = { ...options, props: options?.props ?? ((context: C) => ({ context })) };
+    template<C>(
+      component: Component,
+      options?: Parameters<typeof Template<C>>[2],
+    ) {
+      const adapted = {
+        ...options,
+        props: options?.props ?? ((context: C) => ({ context })),
+      };
       return Template<C>(component, undefined, adapted, current);
     },
   };

@@ -10,7 +10,7 @@ export default defineConfig({
       template: {
         compilerOptions: {
           // Custom elements
-          isCustomElement: tag => tag.includes('revo*'),
+          isCustomElement: (tag) => tag.includes('revo*'),
         },
       },
     }),
@@ -50,6 +50,6 @@ export default defineConfig({
   resolve: {
     alias: {
       '@revolist/vue3-datagrid': resolve(__dirname, './lib'),
-    }
-  }
+    },
+  },
 });

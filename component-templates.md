@@ -8,8 +8,8 @@ import type { CellTemplateProp } from '@revolist/revogrid';
 
 const templates = useTemplates();
 const content = templates.template<CellTemplateProp>(MyCell, {
-  props: context => ({ item: context.model }),
-  key: context => context.model.id,
+  props: (context) => ({ item: context.model }),
+  key: (context) => context.model.id,
 });
 ```
 
