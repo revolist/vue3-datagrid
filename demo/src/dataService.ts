@@ -23,7 +23,7 @@ export function generateFakeDataObject(
   colsNumber: number,
   cellTemplate: any,
   headerTemplate: any,
-  editorName: string
+  editorName: string,
 ) {
   const result: any[] = [];
   const columns: ColumnRegular[] = [];
@@ -52,7 +52,7 @@ export function generateFakeDataObject(
     }
     result[row][col] = row + ':' + col;
   }
-  let headers = Object.keys(columns).map(k => columns[parseInt(k, 10)]);
+  let headers = Object.keys(columns).map((k) => columns[parseInt(k, 10)]);
   return {
     source: result,
     headers,

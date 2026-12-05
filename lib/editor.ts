@@ -21,13 +21,6 @@ export const Editor = (vueConstructor: any): EditorCtr => {
     save: (value: any, preventFocus?: boolean) => void,
     close: (focusNext?: boolean) => void,
   ) {
-    return new VueEditorAdapter(
-      vueConstructor,
-      column,
-      save,
-      close,
-      instance,
-    );
+    return new VueEditorAdapter(vueConstructor, column, save, close, instance);
   };
 };
-

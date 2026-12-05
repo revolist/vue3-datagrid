@@ -8,13 +8,13 @@ import {
   provide,
   shallowRef,
   watch,
-} from "vue";
-import type { ComputedRef, InjectionKey, PropType, ShallowRef } from "vue";
-import { mountGridControl, observeScopedGrid } from "@revolist/revogrid";
-import type { GridControlMount } from "@revolist/revogrid";
+} from 'vue';
+import type { ComputedRef, InjectionKey, PropType, ShallowRef } from 'vue';
+import { mountGridControl, observeScopedGrid } from '@revolist/revogrid';
+import type { GridControlMount } from '@revolist/revogrid';
 
 const scopeKey: InjectionKey<ShallowRef<HTMLRevoGridElement | null>> = Symbol(
-  "RevoGrid controls scope",
+  'RevoGrid controls scope',
 );
 /** Read the ready grid in the nearest provider as a readonly reactive value. */
 export function useGridControls(): ComputedRef<HTMLRevoGridElement | null> {
@@ -22,7 +22,7 @@ export function useGridControls(): ComputedRef<HTMLRevoGridElement | null> {
   return computed(() => scope?.value ?? null);
 }
 export const GridControlsProvider = defineComponent({
-  name: "GridControlsProvider",
+  name: 'GridControlsProvider',
   inheritAttrs: false,
   setup(_props, { slots }) {
     const grid = shallowRef<HTMLRevoGridElement | null>(null);
@@ -39,18 +39,18 @@ export const GridControlsProvider = defineComponent({
     onBeforeUnmount(() => dispose?.());
     return () =>
       h(
-        "div",
+        'div',
         {
           ref: host,
-          "data-rv-grid-controls-scope": "",
-          style: { display: "contents" },
+          'data-rv-grid-controls-scope': '',
+          style: { display: 'contents' },
         },
         slots.default?.(),
       );
   },
 });
 export const GridControl = defineComponent({
-  name: "GridControl",
+  name: 'GridControl',
   props: {
     grid: {
       type: Object as PropType<HTMLRevoGridElement | null | undefined>,
@@ -73,10 +73,10 @@ export const GridControl = defineComponent({
             onCleanup(mountGridControl(host.value, grid, mount));
           }
         },
-        { immediate: true, flush: "post" },
+        { immediate: true, flush: 'post' },
       );
     });
     onBeforeUnmount(() => stop?.());
-    return () => h("div", { ref: host });
+    return () => h('div', { ref: host });
   },
 });

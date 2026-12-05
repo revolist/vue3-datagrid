@@ -18,11 +18,6 @@
       "@revolist/vue3-datagrid": ["./lib"]
     }
   },
-  "include": [
-    "lib",
-    "*.d.ts"
-  ],
-  "exclude": [
-    "node_modules"
-  ]
+  "include": ["lib", "*.d.ts"],
+  "exclude": ["node_modules"]
 }
