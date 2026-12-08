@@ -1,5 +1,11 @@
 <template>
-  <div ref="cell" :style="{ backgroundColor: color }" @click="customCellClickEvent">{{ value }}</div>
+  <div
+    ref="cell"
+    :style="{ backgroundColor: color }"
+    @click="customCellClickEvent"
+  >
+    {{ value }}
+  </div>
 </template>
 
 <script lang="ts" setup>
@@ -25,8 +31,8 @@ function customCellClickEvent() {
   click.value = Symbol();
 
   const event = new CustomEvent('cell-custom-action', {
-      bubbles: true,
-      detail: { row: props.model },
+    bubbles: true,
+    detail: { row: props.model },
   });
   cell.value?.dispatchEvent(event);
 }

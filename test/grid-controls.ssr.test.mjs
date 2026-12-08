@@ -1,20 +1,20 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
-import { createSSRApp, defineComponent, h } from "vue";
-import { renderToString } from "vue/server-renderer";
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { createSSRApp, defineComponent, h } from 'vue';
+import { renderToString } from 'vue/server-renderer';
 import {
   GridControl,
   GridControlsProvider,
   useGridControls,
-} from "../dist/vue3-datagrid.js";
+} from '../dist/vue3-datagrid.js';
 
-test("scope and controls render on the server without a DOM", async () => {
-  assert.equal(typeof window, "undefined");
-  assert.equal(typeof document, "undefined");
+test('scope and controls render on the server without a DOM', async () => {
+  assert.equal(typeof window, 'undefined');
+  assert.equal(typeof document, 'undefined');
   const Probe = defineComponent({
     setup() {
       assert.equal(useGridControls().value, null);
-      return () => h("span", "waiting");
+      return () => h('span', 'waiting');
     },
   });
   const app = createSSRApp({
@@ -24,10 +24,10 @@ test("scope and controls render on the server without a DOM", async () => {
           h(Probe),
           h(GridControl, {
             mount() {
-              throw new Error("Mounted during SSR");
+              throw new Error('Mounted during SSR');
             },
           }),
-          h("revo-grid"),
+          h('revo-grid'),
         ],
       }),
   });

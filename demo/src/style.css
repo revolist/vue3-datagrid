@@ -1,12 +1,13 @@
-body, html {
-    height: 100%;
+body,
+html {
+  height: 100%;
   width: 100%;
   padding: 20px;
   margin: 0;
   overflow: hidden;
   background-color: #f7f9fc;
   text-align: center;
-  }
+}
 
 revo-grid {
   display: block;
@@ -17,19 +18,19 @@ revo-grid {
   display: flex;
   margin: 0 auto;
   padding: 20px 0;
-  box-shadow: 0 0 14px 0 rgba(53,64,82,.05);
+  box-shadow: 0 0 14px 0 rgba(53, 64, 82, 0.05);
   border-radius: 10px;
   overflow: hidden;
 }
 
 .arrow-down svg {
-    opacity: 1;
-    width: 10px;
-    height: 10px;
+  opacity: 1;
+  width: 10px;
+  height: 10px;
 }
 
 revo-grid {
-    width: 100%;
+  width: 100%;
 }
 
 .tile.dark {

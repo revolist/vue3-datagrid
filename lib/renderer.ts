@@ -1,4 +1,9 @@
-import { HyperFunc, ColumnDataSchemaModel, VNode, ColumnTemplateProp } from '@revolist/revogrid';
+import {
+  HyperFunc,
+  ColumnDataSchemaModel,
+  VNode,
+  ColumnTemplateProp,
+} from '@revolist/revogrid';
 import {
   ComponentPublicInstance,
   createVNode,
@@ -12,12 +17,15 @@ export interface VueElement extends Element {
   _vnode?: ComponentPublicInstance<any>;
 }
 
-function setupAppContext(component: VueVNode, app: ComponentInternalInstance | null) {
+function setupAppContext(
+  component: VueVNode,
+  app: ComponentInternalInstance | null,
+) {
   if (!app?.appContext) return;
   component.appContext = app.appContext;
 }
 
-type CreateVNodeParameters = (Parameters<typeof createVNode>)[0];
+type CreateVNodeParameters = Parameters<typeof createVNode>[0];
 
 /**
  * Convert Vue component to VNode and render it into HTMLElement.
@@ -30,12 +38,16 @@ type CreateVNodeParameters = (Parameters<typeof createVNode>)[0];
  * @returns Vue instance, destroy method and HTMLElement
  */
 export const VueTemplateConstructor = (
-  vueConstructor:  CreateVNodeParameters,
+  vueConstructor: CreateVNodeParameters,
   el: VueElement | null,
   p: Record<string, any>,
   vueInstance: ComponentInternalInstance | null,
   lastEl: { destroy: () => void } | null = null,
-): { vueInstance: ComponentPublicInstance<any>; destroy: () => void; el: VueElement | null } => {
+): {
+  vueInstance: ComponentPublicInstance<any>;
+  destroy: () => void;
+  el: VueElement | null;
+} => {
   if (!el) {
     lastEl?.destroy?.();
     return { vueInstance: null, destroy: () => null, el: null };
@@ -67,16 +79,28 @@ export const VueTemplateConstructor = (
 const Template = <C = ColumnDataSchemaModel | ColumnTemplateProp>(
   vueConstructor: CreateVNodeParameters,
   customProps?: any,
-  options?: { props?: (context: C) => Record<string, any>; key?: (context: C) => string | number },
+  options?: {
+    props?: (context: C) => Record<string, any>;
+    key?: (context: C) => string | number;
+  },
   current = getCurrentInstance(),
 ) => {
   return (h: HyperFunc<VNode>, p: C, addition?: any) => {
-    const props = options?.props ? options.props(p) : { ...customProps, ...p, addition };
+    const props = options?.props
+      ? options.props(p)
+      : { ...customProps, ...p, addition };
     let lastEl = null;
     return h('span', {
-      key: options?.key?.(p) ?? `${(p as any).prop}-${(p as any).rowIndex || 0}`,
+      key:
+        options?.key?.(p) ?? `${(p as any).prop}-${(p as any).rowIndex || 0}`,
       ref: (el: VueElement) => {
-        lastEl = VueTemplateConstructor(vueConstructor, el, props, current, lastEl);
+        lastEl = VueTemplateConstructor(
+          vueConstructor,
+          el,
+          props,
+          current,
+          lastEl,
+        );
       },
     });
   };
